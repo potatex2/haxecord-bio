@@ -1,5 +1,3 @@
-const gsap = window.gsap;
-
 /**
  * @type HTMLCanvasElement
  */
@@ -9,40 +7,27 @@ let intro;
  */
 let drawer;
 
-let imageclick = document.createElement("a");
-
-let silly = new Image();
-imageclick.style.position = "fixed";
-imageclick.appendChild(silly);
-
-let canvas = document.createElement("div");
-
-
 /**
  * @type {{x: number, y: number}}
  */
 let initialOffset;
 
 function startup() {
-    canvas.style.position = "sticky";
-    canvas.style.height = "800px";
-    document.body.appendChild(canvas);
-
     intro = document.createElement("canvas");
-    intro.className = "canvas";
     intro.style.position = "relative";
-    intro.width = window.innerWidth;
-    intro.height = window.innerHeight;
-    canvas.appendChild(intro);
-
-    new FontFace("flixelDefault", "url('bulkAssets/nokiafc22.ttf')").load();
-
+    intro.style.position = "flex";
+    intro.width = window.outerWidth;
+    intro.height = window.outerHeight;
+    main.appendChild(intro);
+    intro.className = "canvas";
     drawer = intro.getContext("2d");
     drawer.font = "20px flixelDefault"; 
     
     initialOffset = {x: intro.width * 0.35, y: intro.height / 2};
 }
-
+/**
+ * @type Function[]
+ */
 const _functions = [drawGreen, drawYellow, drawRed, drawBlue, drawLightBlue];
 /**
  * @type Number[]
@@ -53,12 +38,13 @@ const _colors = ["#00b922", "#ffc132", "#f5274e", "#3641ff", "#04cdfb"];
 
 function selfInsert() {
     
-    new Audio('bulkAssets/flixel.ogg').play();
+    new Audio('_bulkAssets/flixel.ogg').play();
     for (let time of _times) {
         setTimeout(_functions[_times.indexOf(time)], Number(time * 1000));
     }
 }
 
+// silly flixel! :3c (Might change this to my own icon, considering... well there's no more Haxe here, is there...)
 function drawGreen() {
     drawer.clearRect(0, 0, intro.width, intro.height);
     drawer.fillStyle = _colors[0];
@@ -122,10 +108,10 @@ function drawBlue() {
     //complete();
 }
 function drawLightBlue() {
-    silly.src = "bulkAssets/bozo.png";
+    silly.src = "_bulkAssets/bozo.png";
     imageclick.className = "homeIcon";
-    canvas.append(imageclick);
-    imageclick.style.zIndex = 2;
+    document.querySelector(".hedr").append(imageclick);
+    imageclick.style.zIndex = 5;
     imageclick.style.top = String(intro.height - initialOffset.y - 82) + "px";
     imageclick.style.left = "60%";
 
@@ -144,26 +130,31 @@ function drawLightBlue() {
     drawer.fill();
     console.log("             sert");
 }
+// silly flixel! :3c end
 
 function endIntro() {
     let beBackSoon = document.createElement("p");
     beBackSoon.textContent = "be back soon..."
     beBackSoon.style.color = "#3fb7fd";
     beBackSoon.style.position = "absolute";
+    beBackSoon.style.opacity = "0";
+    beBackSoon.className = "brb";
     beBackSoon.title = "Making a complete overhaul on the bio site. I promise it'll be better than before, so see you soon! :3"
     if ( window.matchMedia("(pointer: coarse)").matches ) beBackSoon.onclick = () => window.alert("Making a complete overhaul on the bio site. I promise it'll be better than before, so see you soon! :3");
-    canvas.appendChild(beBackSoon);
+    main.appendChild(beBackSoon);
     beBackSoon.style.left = "43%";
-    beBackSoon.style.top = "55%";
+    beBackSoon.style.top = "65px";
 
     var what = gsap.timeline();
-    gsap.to(".homeIcon", {top: -15, left: 20, scale: 0.6, duration: 1.8, delay: 0.55, ease: "back.inOut", onComplete: () => {
+    gsap.to(".homeIcon", {top: -20, left: 15, scale: 0.6, duration: 1.8, delay: 0.55, ease: "back.inOut", onComplete: () => {
         silly.className = "homepage";
-        imageclick.href = "localhost:3000/source/";
+        imageclick.href = "/";
         silly.title = "this does nothing btw."
     }});
+    gsap.to(".brb", {opacity: 1, duration: 2});
+    gsap.to(".hedr", {top: 0, duration: 0.8, delay: 1, ease: "sine.out"});
     what.to(".homeIcon", {rotation: 10, duration: 0.325, delay: 0.5, ease: "power1.inOut"});
-    what.to(".homeIcon", {rotation: -5, duration: 0.5, delay: 0.15, ease: "power1.inOut", onComplete: () => silly.src = "bulkAssets/blink.gif"});
+    what.to(".homeIcon", {rotation: -5, duration: 0.5, delay: 0.15, ease: "power1.inOut", onComplete: () => silly.src = "_bulkAssets/blink.gif"});
     //yo why is that lwk smooth wtf i cant even see the change
     what.to(".homeIcon", {rotation: 0, duration: 0.3, delay: 0.2, ease: "power1.inOut"});
 
@@ -172,6 +163,7 @@ function endIntro() {
         document.querySelector("html").style.overflow = "auto";
     }});
 }
+cookieStore.get("seenIntro"); //placeholder; you need to delegate intro functions for cookie usage / localStorage.
 
 startup();
-canvas.onclick = function() {selfInsert(); canvas.onclick = null;}
+main.onclick = function() {selfInsert(); main.onclick = null;}
