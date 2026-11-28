@@ -1,4 +1,4 @@
-silly.src = "_bulkAssets/blink.gif";
+silly.src = "./_bulkAssets/blink.gif";
 
 /**
  * @type {{x: number, y: number}}
@@ -10,7 +10,7 @@ function startup() {
     imageclick.style.left = "15px";
     imageclick.style.scale = 0.6;
     silly.className = "homepage";
-    imageclick.href = "/";
+    imageclick.href = "./";
 
     silly.title = "this does nothing btw.";
     document.querySelector(".hedr").append(imageclick);
