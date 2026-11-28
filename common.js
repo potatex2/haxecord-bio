@@ -10,7 +10,7 @@ imageclick.style.position = "fixed";
 imageclick.appendChild(silly);
 
 // edjnhfbvjhgd
-new FontFace("flixelDefault", "url('./_bulkAssets/nokiafc22.ttf')").load();
+new FontFace("flixelDefault", "url('/_bulkAssets/nokiafc22.ttf')").load();
 
 //  end.
 //if (!cookieStore.get("placeholder cookie") || !cookieStore.get("placeholder cookie"))

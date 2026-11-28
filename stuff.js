@@ -38,7 +38,7 @@ const _colors = ["#00b922", "#ffc132", "#f5274e", "#3641ff", "#04cdfb"];
 
 function selfInsert() {
     
-    new Audio('./_bulkAssets/flixel.ogg').play();
+    new Audio('/_bulkAssets/flixel.ogg').play();
     for (let time of _times) {
         setTimeout(_functions[_times.indexOf(time)], Number(time * 1000));
     }
@@ -108,7 +108,7 @@ function drawBlue() {
     //complete();
 }
 function drawLightBlue() {
-    silly.src = "./_bulkAssets/bozo.png";
+    silly.src = "/_bulkAssets/bozo.png";
     imageclick.className = "homeIcon";
     document.querySelector(".hedr").append(imageclick);
     imageclick.style.zIndex = 5;
@@ -148,7 +148,7 @@ function endIntro() {
     var what = gsap.timeline();
     gsap.to(".homeIcon", {top: -20, left: 15, scale: 0.6, duration: 1.8, delay: 0.55, ease: "back.inOut", onComplete: () => {
         silly.className = "homepage";
-        imageclick.href = "./";
+        imageclick.href = "/";
         silly.title = "this does nothing btw."
     }});
     gsap.to(".brb", {opacity: 1, duration: 2});

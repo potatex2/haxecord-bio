@@ -1,4 +1,4 @@
-silly.src = "./_bulkAssets/blink.gif";
+silly.src = "/_bulkAssets/blink.gif";
 
 /**
  * @type {{x: number, y: number}}
