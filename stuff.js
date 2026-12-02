@@ -1,3 +1,5 @@
+import { main, gsap, imageclick, silly } from "./common.js";
+
 /**
  * @type HTMLCanvasElement
  */
@@ -108,14 +110,8 @@ function drawBlue() {
     //complete();
 }
 function drawLightBlue() {
-    silly.src = "/_bulkAssets/bozo.png";
-    imageclick.className = "homeIcon";
-    document.querySelector(".hedr").append(imageclick);
-    imageclick.style.zIndex = 5;
-    imageclick.style.top = String(intro.height - initialOffset.y - 82) + "px";
-    imageclick.style.left = "60%";
-
     endIntro();
+    window.sessionStorage.setItem("intro", "1");
 
     drawer.fillStyle = _colors[4];
     drawer.fillText("HaxeFlixel", initialOffset.x - 63, initialOffset.y + 90);
@@ -133,37 +129,62 @@ function drawLightBlue() {
 // silly flixel! :3c end
 
 function endIntro() {
+    silly.src = "/_bulkAssets/bozo.png";
+    imageclick.className = "homeIcon";
+    document.querySelector(".hedr").append(imageclick);
+    imageclick.style.zIndex = 5;
+    imageclick.style.top = "50%";
+    imageclick.style.left = "60%";
+
     let beBackSoon = document.createElement("p");
-    beBackSoon.textContent = "be back soon..."
+    beBackSoon.textContent = "be back soon...";
     beBackSoon.style.color = "#3fb7fd";
     beBackSoon.style.position = "absolute";
     beBackSoon.style.opacity = "0";
     beBackSoon.className = "brb";
-    beBackSoon.title = "Making a complete overhaul on the bio site. I promise it'll be better than before, so see you soon! :3"
+    beBackSoon.title = "Making a complete overhaul on the bio site. I promise it'll be better than before, so see you soon! :3";
     if ( window.matchMedia("(pointer: coarse)").matches ) beBackSoon.onclick = () => window.alert("Making a complete overhaul on the bio site. I promise it'll be better than before, so see you soon! :3");
     main.appendChild(beBackSoon);
     beBackSoon.style.left = "43%";
     beBackSoon.style.top = "65px";
 
-    var what = gsap.timeline();
-    gsap.to(".homeIcon", {top: -20, left: 15, scale: 0.6, duration: 1.8, delay: 0.55, ease: "back.inOut", onComplete: () => {
+    if (!window.sessionStorage.getItem("intro") == "1") {
+        var what = gsap.timeline();
+        gsap.to(".homeIcon", {top: -20, left: 15, scale: 0.6, duration: 1.8, delay: 0.55, ease: "back.inOut", onComplete: () => {
+            silly.className = "homepage";
+            imageclick.href = "/";
+            silly.title = "this sorta does nothing?";
+        }});
+        gsap.to(".brb", {opacity: 1, duration: 2});
+        gsap.to(".hedr", {top: 0, duration: 0.8, delay: 1, ease: "sine.out"});
+        what.to(".homeIcon", {rotation: 10, duration: 0.325, delay: 0.5, ease: "power1.inOut"});
+        what.to(".homeIcon", {rotation: -5, duration: 0.5, delay: 0.15, ease: "power1.inOut", onComplete: () => silly.src = "_bulkAssets/blink.gif"});
+        //yo why is that lwk smooth wtf i cant even see the change
+        what.to(".homeIcon", {rotation: 0, duration: 0.3, delay: 0.2, ease: "power1.inOut"});
+
+        gsap.to(".canvas", {opacity: 0, ease: "none", duration: 1.5, onComplete: () => {
+            if (intro) intro.remove();
+            document.querySelector("html").style.overflow = "auto";
+        }});
+    } else {
+        let temp = document.querySelector(".homeIcon");
+        temp.style.top = "-20px";
+        temp.style.left = "15px";
+        temp.style.scale = "0.6";
+        silly.src = "_bulkAssets/blink.gif";
         silly.className = "homepage";
         imageclick.href = "/";
-        silly.title = "this does nothing btw."
-    }});
-    gsap.to(".brb", {opacity: 1, duration: 2});
-    gsap.to(".hedr", {top: 0, duration: 0.8, delay: 1, ease: "sine.out"});
-    what.to(".homeIcon", {rotation: 10, duration: 0.325, delay: 0.5, ease: "power1.inOut"});
-    what.to(".homeIcon", {rotation: -5, duration: 0.5, delay: 0.15, ease: "power1.inOut", onComplete: () => silly.src = "_bulkAssets/blink.gif"});
-    //yo why is that lwk smooth wtf i cant even see the change
-    what.to(".homeIcon", {rotation: 0, duration: 0.3, delay: 0.2, ease: "power1.inOut"});
-
-    gsap.to(".canvas", {opacity: 0, ease: "none", duration: 1.5, onComplete: () => {
-        intro.remove();
-        document.querySelector("html").style.overflow = "auto";
-    }});
+        silly.title = "this sorta does nothing?";
+        document.querySelector(".brb").style.opacity = "1";
+    }
 }
-cookieStore.get("seenIntro"); //placeholder; you need to delegate intro functions for cookie usage / localStorage.
 
-startup();
-main.onclick = function() {selfInsert(); main.onclick = null;}
+if (window.sessionStorage.getItem("intro") == "1") {
+    document.querySelector(".hedr").style.top = "0";
+    endIntro();
+}
+
+else {
+    startup();
+    main.onclick = function() {selfInsert(); main.onclick = null;}
+}

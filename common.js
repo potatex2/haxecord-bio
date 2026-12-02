@@ -1,11 +1,11 @@
 // common stuff here for globals
-const gsap = window.gsap;
 
-let imageclick = document.createElement("a");
+export const gsap = window.gsap;
+export const imageclick = document.createElement("a");
 
-let main = document.querySelector(".main");
+export const main = document.querySelector(".main");
 
-let silly = new Image();
+export const silly = new Image();
 imageclick.style.position = "fixed";
 imageclick.appendChild(silly);
 

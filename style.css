@@ -13,6 +13,7 @@
 /* main */
 
 body {
+    
     height: 1000px;
     margin: 0px;
 }
@@ -20,7 +21,7 @@ body {
 p {
     font-family: "PhantomMuff 1.5";
     font-size: 20px;
-    text-align: center;
+    text-align: justify;
 }
 html {
     background-color: black;

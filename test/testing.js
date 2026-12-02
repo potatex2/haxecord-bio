@@ -1,3 +1,5 @@
+import { main, imageclick, silly } from "/common.js";
+
 silly.src = "/_bulkAssets/blink.gif";
 
 /**
@@ -12,7 +14,7 @@ function startup() {
     silly.className = "homepage";
     imageclick.href = "./";
 
-    silly.title = "this does nothing btw.";
+    silly.title = "this sorta does nothing?";
     document.querySelector(".hedr").append(imageclick);
 
     endIntro();
