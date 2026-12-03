@@ -17,7 +17,7 @@ let initialOffset;
 function startup() {
     intro = document.createElement("canvas");
     intro.style.position = "relative";
-    intro.style.position = "flex";
+    intro.style.display = "flex";
     intro.width = window.outerWidth;
     intro.height = window.outerHeight;
     main.appendChild(intro);
@@ -145,7 +145,6 @@ function endIntro() {
     beBackSoon.title = "Making a complete overhaul on the bio site. I promise it'll be better than before, so see you soon! :3";
     if ( window.matchMedia("(pointer: coarse)").matches ) beBackSoon.onclick = () => window.alert("Making a complete overhaul on the bio site. I promise it'll be better than before, so see you soon! :3");
     main.appendChild(beBackSoon);
-    beBackSoon.style.left = "43%";
     beBackSoon.style.top = "65px";
 
     if (!window.sessionStorage.getItem("intro") == "1") {

@@ -28,7 +28,6 @@ function endIntro() {
     beBackSoon.className = "brb";
     beBackSoon.title = "soontm.";
     main.appendChild(beBackSoon);
-    beBackSoon.style.left = "43%";
     beBackSoon.style.top = "65px";
     let hedr =  document.querySelector(".hedr");
     hedr.style.top = "0px";
