@@ -11,7 +11,7 @@
         <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
         
         <link rel="stylesheet" href="../style.css">
-        <script defer type="module" src="../common.js"></script>
+        <script defer type="module" src="/common.js"></script>
         <script defer type="module" src="/bios/bios.js"></script>
 
         <title>Bios - WebStatusState.hx</title>
@@ -19,9 +19,7 @@
     <body>
         <img src="../_bulkAssets/bozo.png" class="iconswitch"/>
         <div class="backdrop">
-            <!-- memory perf improvement for directly including html elements -->
-            
-            <div class="hedr">
+            <header class="hedr">
                 <table class="header-table">
                     <tbody>
                         <tr>
@@ -32,9 +30,15 @@
                         </tr>
                     </tbody>
                 </table>
-            </div>
+            </header>
             <div class="main">
                 <!-- ok lwk just put everything as is here direrctly instead of js bs, unless youre changing values -->
+                <div style="position:relative; top: 350px; min-width: 30dvw; display: flex; justify-content: center;">
+                    <p class="status">Load Status</p>
+                    <img class="getBio" src="/_bulkAssets/reload.png"/>
+                </div>
+
+                <p class="blurb">...</p>
             </div>
         </div>
 

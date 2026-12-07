@@ -1,4 +1,4 @@
-import { main, gsap, imageclick, silly } from "./common.js";
+import transitionBlurb, { main, gsap, imageclick, silly } from "./common.js";
 
 /**
  * @type HTMLCanvasElement
@@ -15,6 +15,7 @@ let drawer;
 let initialOffset;
 
 function startup() {
+    document.querySelector(".hedr").style.top = "-120px";
     intro = document.createElement("canvas");
     intro.style.position = "relative";
     intro.style.display = "flex";
