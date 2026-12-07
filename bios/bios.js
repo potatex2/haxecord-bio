@@ -50,7 +50,7 @@ status.onmousedown = () => {
 status.onclick = () => {
     // query the mongo database for the bios and status, i lwk forgor
     text.textContent = "Fetching...";
-    const statusCall = new URL("http://api.potatex2.me?cmd=connect"); //"http://localhost:8000?cmd=connect"
+    const statusCall = new URL("https://api.potatex2.me?cmd=connect"); //"http://localhost:8000?cmd=connect"
     fetch(statusCall).then((res) => res.json().then((e) => text.textContent = e.value));
     click.play();
     status.style.scale = "1";
