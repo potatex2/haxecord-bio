@@ -38,8 +38,11 @@
                 <script>
                     async function apiFetch() {
                         const user = document.querySelector(".widgetInput");
-                        let data = await fetch('https://api.potatex2.me/?cmd=apiFetch&user=' + user.value);
-                        await data.json().then((lol) => console.log(data));
+                        let data = await fetch('https://api.potatex2.me/?cmd=apiFetch&user=' + user.value).then((val) =>
+                            {
+                                val.json().then((lol) => console.log(lol));
+                            }
+                        );
                     }
                 </script>
             </a>
