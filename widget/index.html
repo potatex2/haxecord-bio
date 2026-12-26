@@ -25,6 +25,9 @@
             font-family: "PhantomMuff", monospace;
             width: 150px;
         }
+        .received {
+            width: fit-content;
+        }
     </style>
     <body>
         <h1>
@@ -38,16 +41,20 @@
                 <script>
                     async function apiFetch() {
                         const user = document.querySelector(".widgetInput");
+                        const received = document.querySelector(".received");
                         let data = await fetch('https://api.potatex2.me/?cmd=apiFetch&user=' + user.value).then((val) =>
                             {
-                                console.log(val);
-                                if (val) val.json().then((lol) => console.log(lol));
-                                else console.warn("nothing");
+                                received.textContent = val;
+                                if (val) val.json().then((lol) => received.textContent = lol);
+                                else received.textContent = "nothing";
                             }
                         );
                     }
                 </script>
             </a>
+            <p class="received">
+
+            </p>
         </div>
     </body>
 </html>
