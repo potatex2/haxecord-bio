@@ -45,7 +45,7 @@
                         const received = document.querySelector(".received");
                         let data = await fetch('https://api.potatex2.me/?cmd=apiFetch&user=' + user.value).then((val) =>
                             {
-                                val.json().then((lol) => received.textContent = JSON.stringify(lol)).catch((nah) => received.innerHTML = '<span style="color: #ff2251">' + nah + '</span>');
+                                val.text().then((lol) => received.textContent = JSON.stringify(lol)).catch((nah) => received.innerHTML = '<span style="color: #ff2251">' + nah + '</span>');
                             }
                         );
                     }
