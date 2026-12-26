@@ -40,6 +40,7 @@
                         const user = document.querySelector(".widgetInput");
                         let data = await fetch('https://api.potatex2.me/?cmd=apiFetch&user=' + user.value).then((val) =>
                             {
+                                console.log(val);
                                 if (val) val.json().then((lol) => console.log(lol));
                                 else console.warn("nothing");
                             }
