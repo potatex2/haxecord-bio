@@ -44,7 +44,7 @@
                         const received = document.querySelector(".received");
                         let data = await fetch('https://api.potatex2.me/?cmd=apiFetch&user=' + user.value).then((val) =>
                             {
-                                if (val) val.json().then((lol) => received.textContent = lol.toString());
+                                if (val) val.json().then((lol) => received.textContent = JSON.stringify(lol));
                                 else received.textContent = "nothing";
                             }
                         );
