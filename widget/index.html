@@ -47,7 +47,7 @@
                                 if (val) val.json().then((lol) => received.textContent = JSON.stringify(lol));
                                 else received.textContent = "nothing";
                             }
-                        );
+                        ).catch((nah) => received.innerHTML = '<span style="color: #ff2251"></span>');
                     }
                 </script>
             </a>
