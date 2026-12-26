@@ -22,13 +22,13 @@ function startup() {
 
 function endIntro() {
     let beBackSoon = document.createElement("p");
-    beBackSoon.textContent = "still testing stuff so nothing yet :P";
+    beBackSoon.textContent = "here's where you can link your tetrio stats to your discord account while i procrastinate on ideas";
     beBackSoon.style.color = "#3fb7fd";
     beBackSoon.style.position = "absolute";
     beBackSoon.className = "brb";
     beBackSoon.title = "i don't know much css or html and js to be as productive on this yet, sigh";
     main.appendChild(beBackSoon);
-    beBackSoon.style.top = "65px";
+    beBackSoon.style.top = "150px";
     let hedr =  document.querySelector(".hedr");
     hedr.style.top = "0px";
     hedr.style.opacity = "1";

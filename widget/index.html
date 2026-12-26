@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>discord</title>
+        <link rel="shortcut icon" type="image/x-icon" href="./_bulkAssets/icon.png"/>
+    </head>
+    <style>
+        @font-face {
+            font-family: "PhantomMuff";
+            src: url("/_bulkAssets/PhantomMuff.ttf") format("truetype");
+        }
+        body {
+            background-color: rgb(192, 192, 192);
+        }
+        h1 {
+            font-family: "PhantomMuff", monospace;
+        }
+        .dynamic {
+            position: relative;
+            font-family: "PhantomMuff", monospace;
+            font-size: 12px;
+            left: 10%;
+        }
+        .widgetInput {
+            font-family: "PhantomMuff", monospace;
+            width: 150px;
+        }
+    </style>
+    <body>
+        <h1>
+            wowee tetrio widget
+        </h1>
+        <div class="dynamic">
+            <p>verify your tetr.io account</p> <!-- discord id will be appended as a query in the url. -->
+            <input class="widgetInput" id="field1" type="text" minlength="3" maxlength="25" placeholder="TETR.IO username"/>
+            <a class="linker">
+                <button class="submit" id="submit" onclick="apiFetch()">check?</button>
+                <script>
+                    async function apiFetch() {
+                        const user = document.querySelector(".widgetInput");
+                        let data = await fetch('https://api.potatex2.me/?cmd=apiFetch&user=' + user.value);
+                        data.json();
+                    }
+                </script>
+            </a>
+        </div>
+    </body>
+</html>

@@ -152,7 +152,7 @@ html {
 .blurb {
     view-transition-name: blurb;
     color: white;
-    position: fixed;
+    position: absolute;
     top: 80dvh;
     opacity: 0; /* setting in js for snapshot */
 }
