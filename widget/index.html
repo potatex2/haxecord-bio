@@ -45,7 +45,9 @@
                         const received = document.querySelector(".received");
                         let data = await fetch('https://api.potatex2.me/?cmd=apiFetch&user=' + user.value).then((val) =>
                             {
-                                val.text().then((lol) => received.textContent = JSON.stringify(lol)).catch((nah) => received.innerHTML = '<span style="color: #ff2251">' + nah + '</span>');
+                                if (val !== undefined)
+                                    val.json().then((lol) => received.textContent = JSON.stringify(lol)).catch((nah) => received.innerHTML = '<span style="color: #ff2251">' + nah + '</span>');
+                                else received.innerHTML = '<span style="color: #ff2251">No Discord account is linked to this user.</span>'
                             }
                         );
                     }
